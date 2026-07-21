@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>2048 - Vanilla JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card">
+        <header class="game-header">
+          <div>
+            <h1>2048</h1>
+            <p>Join the numbers and reach 2048.</p>
+          </div>
+          <div class="header-actions">
+            <button id="theme-toggle" class="icon-button" aria-label="Toggle dark mode">🌙</button>
+            <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">🔊</button>
+          </div>
+        </header>
+
+        <section class="top-bar">
+          <div class="score-box">
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-box">
+            <span class="label">Best</span>
+            <strong id="best-score">0</strong>
+          </div>
+          <button id="new-game-button" class="action-button">New Game</button>
+        </section>
+
+        <div class="status-row">
+          <span id="status-message">Use arrow keys or WASD to play.</span>
+          <button id="undo-button" class="secondary-button">Undo</button>
+        </div>
+
+        <div id="game-board" class="game-board" aria-label="2048 game board"></div>
+
+        <div class="tips">
+          <span>Swipe on mobile</span>
+          <span>•</span>
+          <span>Press WASD or arrow keys</span>
+        </div>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay hidden" role="dialog" aria-live="polite">
+      <div class="overlay-card">
+        <h2 id="overlay-title">You Win!</h2>
+        <p id="overlay-message">You reached 2048. Keep going or start fresh.</p>
+        <div class="overlay-actions">
+          <button id="continue-button" class="action-button">Continue</button>
+          <button id="overlay-new-game-button" class="secondary-button">New Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="restart-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3>Start a new game?</h3>
+        <p>This will clear the current board and score.</p>
+        <div class="modal-actions">
+          <button id="confirm-restart" class="action-button">Restart</button>
+          <button id="cancel-restart" class="secondary-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
